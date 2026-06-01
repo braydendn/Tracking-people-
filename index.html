@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tracking People 👀</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#77ddff,#b8ffb8);
+  text-align:center;
+}
+header{
+  background:#fffb00;
+  padding:25px;
+  font-size:42px;
+  font-weight:bold;
+  border-bottom:5px dashed black;
+}
+.box{
+  background:white;
+  margin:30px auto;
+  width:80%;
+  max-width:600px;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+button{
+  font-size:22px;
+  padding:14px 22px;
+  border:none;
+  border-radius:15px;
+  background:#ff6b6b;
+  color:white;
+  cursor:pointer;
+}
+button:hover{
+  transform:scale(1.05);
+}
+#result{
+  margin-top:20px;
+  font-size:28px;
+  font-weight:bold;
+}
+footer{
+  margin-top:40px;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header>🛰️ TRACKING PEOPLE 🛰️</header>
+
+<div class="box">
+  <h2>Find literally anyone*</h2>
+  <p>Type a name below and our extremely serious satellites will track them.</p>
+
+  <input id="nameBox" placeholder="Enter name"
+    style="font-size:20px;padding:10px;border-radius:12px;">
+
+  <br><br>
+
+  <button onclick="track()">TRACK THEM 👀</button>
+
+  <div id="result"></div>
+</div>
+
+<footer>
+*Results may be inaccurate, ridiculous, or completely made up.
+</footer>
+
+<script>
+function track(){
+  const places = [
+    "at Taco Bell 🌮",
+    "hiding behind a bush 🌳",
+    "buying snacks at the gas station ⛽",
+    "racing a shopping cart 🛒",
+    "inside a giant rubber duck 🦆",
+    "pretending to be productive 💻",
+    "eating pizza upside down 🍕",
+    "lost somewhere in Washington 🌲"
+  ];
+
+  const name =
+    document.getElementById("nameBox").value || "That person";
+
+  const random =
+    places[Math.floor(Math.random()*places.length)];
+
+  document.getElementById("result").innerHTML =
+    "📍 " + name + " is currently " + random;
+}
+</script>
+
+</body>
+</html>
